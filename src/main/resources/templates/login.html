@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | Product Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-page">
+<main class="login-shell">
+    <div class="login-brand">
+        <span class="brand-mark big">PM</span>
+        <h1>Product Manager</h1>
+        <p>Inventory Management System</p>
+    </div>
+    <section class="card login-card">
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to your admin dashboard.</p>
+        <p class="alert error" role="alert" th:if="${error}" th:text="${error}"></p>
+        <form th:action="@{/login}" method="post">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" placeholder="Enter username" autocomplete="username" required autofocus>
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter password" autocomplete="current-password" required>
+            <button class="btn primary full" type="submit">Sign In</button>
+        </form>
+        <p class="login-note">Administrator access only</p>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product saved | Product Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container narrow">
+    <section class="card success-card">
+        <span class="success-icon" aria-hidden="true">✓</span>
+        <h1 th:text="${message}">Product saved successfully!</h1>
+        <p class="muted">Your inventory has been updated.</p>
+        <div class="actions">
+            <a class="btn primary" th:href="@{/view}">View Products</a>
+            <a class="btn secondary" th:href="@{/}">Register Another</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shared navigation</title>
+</head>
+<body>
+<header class="topbar" th:fragment="header">
+    <div class="nav">
+        <a class="brand" th:href="@{/view}"><span class="brand-mark">PM</span> Product Manager</a>
+        <div class="nav-actions">
+            <a th:href="@{/view}">Dashboard</a>
+            <span class="admin">Admin</span>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn logout" type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+</header>
+</body>
+</html>

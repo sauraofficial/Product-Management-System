@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventory | Product Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/products.js}"></script>
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <p class="breadcrumb">Dashboard / Products</p>
+    <div class="heading">
+        <div><h1>Inventory overview</h1><p class="muted">Manage and track your product inventory.</p></div>
+        <a class="btn primary" th:href="@{/}">+ Add Product</a>
+    </div>
+    <section class="stats" aria-label="Inventory statistics">
+        <div class="card stat"><span class="stat-icon" aria-hidden="true">▦</span><p>Total products</p><strong th:text="${totalProducts}">0</strong></div>
+        <div class="card stat"><span class="stat-icon" aria-hidden="true">▤</span><p>Total units</p><strong th:text="${totalUnits}">0</strong></div>
+        <div class="card stat"><span class="stat-icon" aria-hidden="true">₹</span><p>Stock value</p><strong th:text="|₹${#numbers.formatDecimal(stockValue, 1, 'COMMA', 2, 'POINT')}|">₹0.00</strong></div>
+    </section>
+    <p class="alert success" role="status" th:if="${message}" th:text="${message}"></p>
+    <p class="alert error" role="alert" th:if="${error}" th:text="${error}"></p>
+    <section class="card inventory">
+        <div class="table-top">
+            <h2>All Products</h2>
+            <form class="search" th:action="@{/view}" method="get">
+                <input type="search" name="q" th:value="${q}" placeholder="Search name or ID..." aria-label="Search products">
+                <button class="btn secondary" type="submit">Search</button>
+                <a class="clear" th:if="${!q.isEmpty()}" th:href="@{/view}">Clear</a>
+            </form>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ID</th><th>Product</th><th>Price</th><th>Quantity</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <tr th:each="p : ${products}">
+                        <td class="id" th:text="|#${p.pid}|">#101</td>
+                        <td class="product-name" th:text="${p.pname}">Laptop</td>
+                        <td th:text="|₹${#numbers.formatDecimal(p.price, 1, 'COMMA', 2, 'POINT')}|">₹0.00</td>
+                        <td th:text="${p.quantity}">0</td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn edit" th:href="@{/edit(pid=${p.pid})}">Update</a>
+                                <form class="delete-form" th:action="@{/delete}" method="post" th:attr="data-name=${p.pname}">
+                                    <input type="hidden" name="pid" th:value="${p.pid}">
+                                    <button class="btn danger" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${products.isEmpty()}"><td colspan="5" class="empty">No products found. Add a product or change your search.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="table-footer" th:text="|Showing ${products.size()} of ${totalProducts} products|"></p>
+    </section>
+</main>
+<dialog id="delete-dialog" class="card confirm">
+    <h2>Delete product?</h2>
+    <p id="delete-message"></p>
+    <div class="actions">
+        <button class="btn secondary" id="cancel-delete" type="button">Cancel</button>
+        <button class="btn danger-solid" id="confirm-delete" type="button">Delete</button>
+    </div>
+</dialog>
+</body>
+</html>
